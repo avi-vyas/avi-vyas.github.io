@@ -156,6 +156,15 @@ function setupInteractions() {
     if (d.site.resume) { resume.href = d.site.resume; resume.hidden = false; resume.target = "_blank"; }
 
     $("#app").innerHTML = (d.sections || []).map(name => renderSection(name, d)).join("");
+    if ($("#app [data-share-badge-id]")) {
+    if (!document.querySelector('script[data-credly-embed]')) {
+      const script = document.createElement("script");
+      script.src = "https://cdn.credly.com/assets/utilities/embed.js";
+      script.async = true;
+      script.dataset.credlyEmbed = "true";
+      document.body.appendChild(script);
+    }
+  }
     $("#footer").innerHTML = `<div>${esc(d.site.footer || "")}</div>`;
     setupInteractions();
   } catch (err) {
