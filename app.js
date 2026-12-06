@@ -50,6 +50,7 @@ function renderSection(name, d) {
         </div>` : ""}
       </section>`;
 
+      
     case "about": return `
       <section class="reveal" id="about">
         <div class="section-head"><div><p class="kicker">About</p><h2>${esc(d.about.heading || "About")}</h2></div></div>
@@ -57,7 +58,17 @@ function renderSection(name, d) {
           <p class="about-text">${esc(d.about.text || "")}</p>
           ${d.about.facts?.length ? `<div class="facts">${d.about.facts.map(f => `<div class="fact"><span class="fact-label">${esc(f.label)}</span><span class="fact-value">${esc(f.value)}</span></div>`).join("")}</div>` : ""}
         </div>
+
+        <div class="credly-badge">
+          <div
+            data-iframe-width="150"
+            data-iframe-height="270"
+            data-share-badge-id="7a37b8ba-37de-4240-98d1-99bb23adc8e9"
+            data-share-badge-host="https://www.credly.com">
+          </div>
+        </div>
       </section>`;
+
 
     case "skills": return `
       <section class="reveal" id="skills">
