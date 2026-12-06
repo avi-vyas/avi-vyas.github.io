@@ -200,6 +200,26 @@ p { color: var(--muted); }
   grid-template-columns: 1.3fr .7fr;
   gap: 80px;
 }
+
+/* Credly credential */
+.credly-badge {
+  display: flex;
+  align-items: center;
+  margin-top: 30px;
+  max-width: 180px;
+}
+
+.credly-badge iframe {
+  max-width: 100%;
+  border: 0;
+}
+
+@media (max-width: 640px) {
+  .credly-badge {
+    margin-top: 24px;
+  }
+}
+
 .about-text { max-width: 720px; font-size: 19px; line-height: 1.9; }
 .facts { display: grid; gap: 14px; }
 .fact {
